@@ -6,10 +6,10 @@ namespace Lab5
         {
             InitializeComponent();
         }
-        /* Name:
-         * Date: November 2025
+        /* Name: Samuel Kayode
+         * Date: 14 december 2026
          * This program rolls one dice or calculates mark stats.
-         * Link to your repo in GitHub: 
+         * Link to your repo in GitHub: https://github.com/sam-scally/lab5-kayode-samuel.git
          * */
 
         //class-level random object
@@ -18,21 +18,23 @@ namespace Lab5
         private void Form1_Load(object sender, EventArgs e)
         {
             //select one roll radiobutton
-
+            radOneRoll.Checked = true;
             //add your name to end of form title
-
+            this.Text += "Samuel Kayode";
         } // end form load
 
         private void btnClear_Click(object sender, EventArgs e)
         {
             //call the function
+            ClearOneRoll();
         }
 
         private void btnReset_Click(object sender, EventArgs e)
         {
             //call the function
-
+            ClearStats();
         }
+        
 
         private void btnRollDice_Click(object sender, EventArgs e)
         {
@@ -51,6 +53,12 @@ namespace Lab5
         *  Sent: nothing
         *  Return: nothing
         *  Clear the labels */
+        private void ClearOneRoll()
+        {
+            lblDice1.Text = "";
+            lblDice2.Text = "";
+            lblRollName.Text = "";
+        }
 
 
         /* Name: ClearStats
@@ -58,7 +66,15 @@ namespace Lab5
         *  Return: nothing
         *  Reset nud to minimum value, chkbox unselected, 
         *  clear labels and listbox */
-
+        private void ClearStats() 
+        {
+            nudNumber.Value = nudNumber.Minimum;
+            chkSeed.Checked = false;
+            lblPass.Text = "";
+            lblAverage.Text = "";
+            lblFail.Text = "";
+            lstMarks.Items.Clear();
+        }
 
         /* Name: RollDice
         * Sent: nothing
@@ -116,6 +132,11 @@ namespace Lab5
             // Format average always showing 2 decimal places 
 
         } // end Generate click
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
 
         /* Name: CalcStats
         * Sent: array and 2 integers
