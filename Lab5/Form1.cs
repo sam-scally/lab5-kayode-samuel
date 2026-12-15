@@ -80,6 +80,10 @@ namespace Lab5
         * Sent: nothing
         * Return: integer (1-6)
         * Simulates rolling one dice */
+        private int RollDice()
+        {
+            return rand.Next(1, 7);
+        }
 
 
         /* Name: GetName
@@ -95,6 +99,39 @@ namespace Lab5
         *        11 = Yo-leven
         *        12 = Boxcars
         * Anything else = No special name*/
+        private string GetName(int total)
+        {
+            string name = "";
+            switch (total)
+            
+            {
+                case 2:
+                    name = "snake eyes";
+                    break;
+                        case 3:
+                    name = "little joe";
+                    break;
+                        case 5:
+                    name = "fever";
+                    break;
+                case 7:
+                    name = "most common";
+                    break;
+                case 9:
+                    name = "center field";
+                    break;
+                case 11:
+                    name = "yo-leven";
+                    break;
+                case 12:
+                    name = "boxcars";
+                    break;
+                default:
+                    name = "no special name";
+                    break;
+            }
+            return name;
+        }
 
         private void btnSwapNumbers_Click(object sender, EventArgs e)
         {
