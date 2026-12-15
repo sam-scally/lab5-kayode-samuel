@@ -196,7 +196,6 @@
             groupBox1.TabIndex = 11;
             groupBox1.TabStop = false;
             groupBox1.Text = "Select";
-            
             // 
             // radRollStats
             // 
@@ -208,6 +207,7 @@
             radRollStats.TabStop = true;
             radRollStats.Text = "Mark Stats";
             radRollStats.UseVisualStyleBackColor = true;
+            radRollStats.CheckedChanged += radRollStats_CheckedChanged;
             // 
             // grpMarkStats
             // 
