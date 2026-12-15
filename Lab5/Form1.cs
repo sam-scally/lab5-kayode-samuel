@@ -34,19 +34,23 @@ namespace Lab5
             //call the function
             ClearStats();
         }
-        
+
 
         private void btnRollDice_Click(object sender, EventArgs e)
         {
             int dice1, dice2;
             //call ftn RollDice, placing returned number into integers
-
+            dice1 = RollDice();
+            dice2 = RollDice();
             //place integers into labels
+            lblDice1.Text = dice1.ToString();
+            lblDice2.Text = dice2.ToString();
 
             // call ftn GetName sending total and returning name
+            string rollName = GetName(dice1 + dice2);
 
             //display name in label
-
+            lblRollName.Text = rollName;
         }
 
         /* Name: ClearOneRoll
@@ -66,7 +70,7 @@ namespace Lab5
         *  Return: nothing
         *  Reset nud to minimum value, chkbox unselected, 
         *  clear labels and listbox */
-        private void ClearStats() 
+        private void ClearStats()
         {
             nudNumber.Value = nudNumber.Minimum;
             chkSeed.Checked = false;
@@ -103,31 +107,30 @@ namespace Lab5
         {
             string name = "";
             switch (total)
-            
             {
                 case 2:
-                    name = "snake eyes";
+                    name = "Snake Eyes";
                     break;
-                        case 3:
-                    name = "little joe";
+                case 3:
+                    name = "Litle Joe";
                     break;
-                        case 5:
-                    name = "fever";
+                case 5:
+                    name = "Fever";
                     break;
                 case 7:
-                    name = "most common";
+                    name = "Most Common";
                     break;
                 case 9:
-                    name = "center field";
+                    name = "Center Field";
                     break;
                 case 11:
-                    name = "yo-leven";
+                    name = "Yo-leven";
                     break;
                 case 12:
-                    name = "boxcars";
+                    name = "Boxcars";
                     break;
                 default:
-                    name = "no special name";
+                    name = "No special name";
                     break;
             }
             return name;
@@ -170,7 +173,25 @@ namespace Lab5
 
         } // end Generate click
 
-        private void groupBox1_Enter(object sender, EventArgs e)
+       
+
+        private void radOneRoll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radOneRoll.Checked)
+            {
+                grpOneRoll.Visible = true;
+                grpMarkStats.Visible = false;
+                ClearOneRoll();
+            }
+            else
+            {
+                grpOneRoll.Visible = false;
+                grpMarkStats.Visible = true;
+                ClearStats();
+            }
+        }
+
+        private void radOneRoll_CheckedChanged_1(object sender, EventArgs e)
         {
 
         }
